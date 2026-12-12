@@ -1,0 +1,10 @@
+Restart your Mac when you’re ready to finish setup.
+
+1. Open NearMic from Applications after the restart.
+2. Open NearMic on your iPhone and scan the QR code on your Mac.
+3. Select NearMic as the microphone in your calling or recording app.
+
+Keep both devices on the same Wi-Fi network. NearMic reconnects automatically next time.
+
+iPhone setup and help
+https://github.com/saphitv/nearmic

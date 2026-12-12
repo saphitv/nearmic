@@ -1,0 +1,7 @@
+Use your iPhone as a microphone on this Mac.
+
+This installs NearMic in Applications and adds a system-wide microphone called NearMic. You will need an administrator password to install and a restart to finish setup.
+
+If NearMic is already running, quit it from the menu bar before continuing.
+
+You’ll also need the iPhone app. Find both downloads at github.com/saphitv/nearmic.

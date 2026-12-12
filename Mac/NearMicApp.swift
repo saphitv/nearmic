@@ -47,6 +47,10 @@ struct DesktopView: View {
     @State private var forget = false
     @State private var login = SMAppService.mainApp.status == .enabled
     @State private var settingsError = false
+    @State private var inputInstalled = Self.hasInput()
+    private static func hasInput() -> Bool {
+        FileManager.default.fileExists(atPath: "/Library/Audio/Plug-Ins/HAL/NearMic.driver/Contents/MacOS/NearMic")
+    }
     @State private var loginError = false
     private var state: Status { model.state }
 
@@ -71,6 +75,9 @@ struct DesktopView: View {
         .tint(theme.face)
         .preferredColorScheme(theme.scheme)
         .onChange(of: state.paired) { _, _ in managing = false }
+        .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
+            if !state.available { inputInstalled = Self.hasInput() }
+        }
         .sheet(isPresented: $managing) { settings }
         .alert("Couldn’t open the input installer", isPresented: $settingsError) {
             Button("OK") {}
@@ -144,18 +151,21 @@ struct DesktopView: View {
                 Text(problem).multilineTextAlignment(.center).padding()
                 Button("Retry", action: model.retry)
             } else if !state.available {
-                Image(systemName: "mic.badge.plus").font(.system(size: 55))
+                Image(systemName: inputInstalled ? "restart" : "mic.badge.plus").font(.system(size: 55))
                     .foregroundStyle(theme.label).frame(width: 110, height: 110).background(theme.face, in: Circle())
-                Text("Add your microphone").font(.system(size: 26, weight: .semibold)).padding(.top, 24)
-                Text("Install the NearMic input once, then restart your Mac and reopen NearMic.")
+                Text(inputInstalled ? "Restart your Mac" : "Add your microphone").font(.system(size: 26, weight: .semibold)).padding(.top, 24)
+                Text(inputInstalled
+                     ? "The NearMic input is installed. Restart your Mac and reopen NearMic to finish setup."
+                     : "Install the NearMic input once, then restart your Mac and reopen NearMic.")
                     .font(.system(size: 16)).lineSpacing(4).foregroundStyle(.secondary)
                     .multilineTextAlignment(.center).padding(.top, 10).padding(.bottom, 28)
                 Button {
                     guard let url = Bundle.main.url(forResource: "NearMicInput", withExtension: "pkg"),
                         NSWorkspace.shared.open(url) else { settingsError = true; return }
-                } label: { Label("Install input", systemImage: "arrow.down.circle")
+                } label: { Label(inputInstalled ? "Reinstall input" : "Install input", systemImage: "arrow.down.circle")
                     .font(.headline).foregroundStyle(theme.label)
-                    .frame(width: 210, height: 44).background(theme.face, in: Capsule()) }.buttonStyle(.plain)
+                    .frame(width: 210, height: 44).background(theme.face, in: Capsule())
+                    .opacity(inputInstalled ? 0.75 : 1) }.buttonStyle(.plain)
             } else if let code = state.code {
                 Text("Pair your iPhone").font(.system(size: 28, weight: .semibold, design: .rounded))
                 Text("Open NearMic on your iPhone and scan this code.")
@@ -164,6 +174,8 @@ struct DesktopView: View {
                 QRCode(code: code).padding(.vertical, 20)
                 Label("Keep this code private", systemImage: "lock.fill")
                     .font(.system(size: 13)).foregroundStyle(.secondary)
+                Link("Get the iPhone app", destination: URL(string: "https://github.com/saphitv/nearmic/blob/main/docs/guide.md#iphone")!)
+                    .font(.callout).padding(.top, 10)
             } else { ProgressView() }
             Spacer()
             Button("Settings") { managing = true }.buttonStyle(.plain).foregroundStyle(theme.face)

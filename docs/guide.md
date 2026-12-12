@@ -2,27 +2,50 @@
 
 [Back to NearMic](../README.md)
 
-## Building from source
+## Mac
 
-This repository includes source code and an Xcode project. Build the apps before running the setup script.
+1. [Download NearMic for Mac](https://github.com/saphitv/nearmic/releases/latest/download/NearMic-Mac.pkg) on an Intel or Apple silicon Mac running macOS 14 or newer. Quit any running copy of NearMic.
+2. Open the package and follow the installer. It needs administrator approval to install NearMic in Applications and the virtual input in `/Library/Audio/Plug-Ins/HAL/NearMic.driver`.
+3. Restart once to load the input, then open **Applications → NearMic**. Leave its QR code on screen.
 
-Open `NearMic.xcodeproj` in Xcode. Build NearMicMac on macOS 14 or newer. Use the NearMicPhone scheme with a signing team and a physical iPhone running iOS 17 or newer. Select your signing team for both NearMicPhone and NearMicActivity. If a bundle ID is unavailable, choose your own unique phone ID and use that ID with an `.activity` suffix for the extension. QR pairing requires a physical device. The generated Xcode project is included. If adding files, edit project.yml and run `xcodegen generate`.
+**If macOS blocks the installer** — The package is unsigned and hasn’t been notarized by Apple. Only proceed if you trust this project and downloaded the file from [this repository’s releases](https://github.com/saphitv/nearmic/releases/latest). After trying to open it, use **System Settings → Privacy & Security → Open Anyway** for this package if offered. [Apple explains the risks and steps](https://support.apple.com/en-us/102445). If your Mac reports malware or a damaged file, stop. Never disable Gatekeeper.
 
-To use the setup script, build from the repository root with your Apple development team ID and provisioning profiles available locally.
+To check a download for corruption, save [SHA256SUMS](https://github.com/saphitv/nearmic/releases/latest/download/SHA256SUMS) beside it and run `shasum -a 256 -c SHA256SUMS --ignore-missing` in that folder.
 
-```sh
-Scripts/test.sh
-DEVELOPMENT_TEAM=YOUR_TEAM_ID Scripts/build.sh
-```
+## iPhone
 
-Without `DEVELOPMENT_TEAM`, the script still compiles the phone target but omits signing. The Mac target builds its own driver package, so no third-party audio software is required. These are local development builds. The Mac app and driver are ad hoc signed, the installer is unsigned, and neither is notarized. The iPhone build is usable on provisioned devices until its developer signing credentials or profile expire.
+NearMic requires iOS 17 or newer. The IPA is an unsigned app archive. Tapping the file alone won’t install it. Choose **one** signing method and keep using it for updates.
 
-## First use on this Mac
+### AltStore Classic
 
-1. After a signed command-line build, connect and unlock the paired iPhone. In Finder, double-click **Set Up NearMic.command** in the project folder. This installs the development build on the matching phone, copies the Mac app to your Applications folder, and opens it. The script needs Xcode and a signed phone build. Running it with `--check` only verifies eligibility. If you ran both apps directly from Xcode, skip this step.
-2. Click **Install input** in NearMic. Approve the macOS installer, restart the Mac, then reopen NearMic. This installs a system-wide Core Audio plug-in in `/Library/Audio/Plug-Ins/HAL/NearMic.driver`. The installer does not restart the audio service during a call.
-3. Allow Local Network on both devices. Open NearMic on the phone, allow Camera, scan the Mac’s QR code in NearMic and grant Microphone access. Keep the code private. Both devices should be nearby with Wi-Fi enabled. A shared Wi-Fi network that allows Bonjour is the easiest setup.
-4. In the calling or recording app, select **NearMic** as the microphone. Reopen that app if its list predates installation. The app does not change your preferred input. macOS may select NearMic automatically if it is the only available input.
+This option avoids installing Xcode. AltStore Classic is a third-party tool that uses your Apple Account to sign apps. If you prefer signing directly with Apple, use [Xcode setup](#xcode-setup).
+
+1. Follow [AltStore Classic’s Mac setup](https://faq.altstore.io/altstore-classic/how-to-install-altstore-macos) once. Install AltServer on your Mac and AltStore Classic on your iPhone. Enable Developer Mode on your phone when prompted.
+2. Leave AltServer running. On the iPhone, [download NearMic-iPhone.ipa](https://github.com/saphitv/nearmic/releases/latest/download/NearMic-iPhone.ipa) to Files. In **AltStore Classic → My Apps**, tap **+** and select the file. Keep the extension if prompted so the Live Activity works.
+3. Open NearMic on the phone and [pair your Mac](#pair-your-mac).
+
+**Renewal** — Free signing lasts seven days. Keep AltServer running on the same Wi-Fi with Wi-Fi syncing enabled, or connect by cable. AltStore [tries to refresh in the background](https://faq.altstore.io/altstore-classic/your-altstore). Use **My Apps → Refresh All** before expiry if needed.
+
+## Xcode setup
+
+This option can install both apps from source. If you already installed the Mac package, setup keeps that copy and only installs the iPhone app.
+
+1. Install [Xcode](https://apps.apple.com/app/xcode/id497799835) 16 or newer with iOS support. Open it, finish setup and sign in under **Xcode → Settings → Accounts**. A free Personal Team works.
+2. Connect your unlocked iPhone by cable, tap **Trust**, and let Xcode finish pairing. Enable **Settings → Privacy & Security → Developer Mode** on the phone and confirm after restarting. [Apple’s Developer Mode guide](https://developer.apple.com/documentation/xcode/enabling-developer-mode-on-a-device)
+3. [Download the source ZIP](https://github.com/saphitv/nearmic/archive/refs/heads/main.zip), extract it, and double-click **Set Up NearMic.command** on the Mac. Review the selected phone and team, then press Return. Xcode handles signing. The script never asks for your Apple password.
+4. If the Mac app shows **Install input**, click it, approve the installer and restart once. If the iPhone asks you to trust your developer profile, open **Settings → General → VPN & Device Management** and verify your own account.
+
+Keep the extracted folder. Run **Set Up NearMic.command** again to renew your [free seven-day profile](https://developer.apple.com/help/account/basics/about-your-developer-account/) without deleting the app. To check prerequisites without installing, run `"./Set Up NearMic.command" --check` in that folder.
+
+### Building from source
+
+If automatic setup cannot find your team, open `NearMic.xcodeproj` in Xcode. Choose your team for **NearMicPhone** and **NearMicActivity** under Signing & Capabilities. Give the project’s **NEARMIC_PHONE_ID** build setting a unique value such as `com.yourname.nearmic`. The extension adds its suffix automatically. Run **NearMicPhone** on the connected iPhone. Run **NearMicMac** if you still need the Mac app.
+
+For development, run `Scripts/test.sh` and `Scripts/build.sh`. Set `DEVELOPMENT_TEAM` to sign the iPhone build. For redistribution, `Scripts/release.sh` builds both downloads in isolation, then `Tests/Downloads.sh` verifies them. If adding files, edit `project.yml` and run `xcodegen generate`.
+
+## Pair your Mac
+
+On the same Wi-Fi, allow Local Network on both devices. Open NearMic on the iPhone, allow Camera, scan the Mac’s QR code and grant Microphone access. Keep the QR code private. Select **NearMic** as the microphone in your Mac app. Reopen that app if its input list predates installation.
 
 ## Using several Macs
 

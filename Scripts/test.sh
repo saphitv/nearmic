@@ -15,3 +15,4 @@ swiftc Shared/{Transport,Pairing,Pairings,Status}.swift Phone/Sender.swift Mac/R
 "$out/flow"
 swiftc Phone/MuteCue.swift Tests/Cues.swift -o "$out/cues"
 "$out/cues"
+python3 -B Tests/Setup.py

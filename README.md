@@ -1,6 +1,6 @@
 # NearMic
 
-Use your iPhone as a wireless microphone for one or more Macs. Scan a QR code once per Mac, then open NearMic on your iPhone to reconnect automatically. NearMic encrypts the audio and sends it directly to your Macs over Wi-Fi. No account required.
+Use your iPhone as a wireless microphone for one or more Macs. Scan a QR code once per Mac, then open NearMic on your iPhone to reconnect automatically. NearMic encrypts the audio and sends it directly to your Macs over Wi-Fi. No NearMic account required.
 
 <p align="center">
   <img src="docs/images/iphone.jpg" width="21%" alt="NearMic on iPhone with two Macs connected">
@@ -8,13 +8,13 @@ Use your iPhone as a wireless microphone for one or more Macs. Scan a QR code on
   <img src="docs/images/lock-screen.png" width="21%" alt="iPhone Lock Screen showing the NearMic Live Activity and Mute button">
 </p>
 
-## Get started
+## Install
 
-You'll need **macOS 14 or later**, an **iPhone running iOS 17 or later**, and **Xcode** to [build both apps](docs/guide.md#building-from-source).
+You’ll need macOS 14+ and an iPhone running iOS 17+. No paid Apple membership required.
 
-1. On your Mac, click **Install input** in NearMic. Restart your Mac and reopen NearMic.
-2. On the same Wi-Fi network, open NearMic on your iPhone and scan the Mac’s QR code. Allow local network, camera, and microphone access when prompted.
-3. Choose **NearMic** as the microphone in your calling or recording app.
+1. **Mac** — [Download the installer](https://github.com/saphitv/nearmic/releases/latest/download/NearMic-Mac.pkg). It installs the app and microphone together. [Read this if macOS blocks it](docs/guide.md#mac). Restart once, then open NearMic.
+2. **iPhone** — [Download the IPA](https://github.com/saphitv/nearmic/releases/latest/download/NearMic-iPhone.ipa) and open it with [AltStore Classic](docs/guide.md#iphone). Free signing needs a refresh every seven days. Prefer Apple’s tools? [Use the Xcode setup instead](docs/guide.md#xcode-setup).
+3. **Pair** — On the same Wi-Fi, scan the Mac’s QR code in NearMic on your iPhone. Choose **NearMic** as your microphone in any Mac app.
 
 Mute from your iPhone or its Lock Screen to silence every connected Mac. Muting on a Mac affects only that Mac.
 
