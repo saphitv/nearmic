@@ -1,0 +1,22 @@
+build/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+.DS_Store
+
+# Local signing material and packaged builds
+*.mobileprovision
+*.provisionprofile
+*.p12
+*.p8
+*.pem
+*.key
+*.cer
+*.xcarchive/
+*.xcresult/
+*.ipa
+*.app/
+*.pkg
+*.dmg
+.env
+.env.*

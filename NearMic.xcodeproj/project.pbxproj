@@ -1,0 +1,664 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		028F7C89082E3A45823D3F07 /* Status.swift in Sources */ = {isa = PBXBuildFile; fileRef = CCD9959DD2AD85BC88A340BE /* Status.swift */; };
+		044423AEF382E42EE33C5DBE /* Pairing.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6FEC8CAA60A727241A0767A /* Pairing.swift */; };
+		1A6634B9D116E4B9E3967CAA /* NearMicApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F458A20C7A93D9B9EDEFD3AF /* NearMicApp.swift */; };
+		2182AD104C2EF5C563D17BDA /* MicSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1C12B78F847ECCEAA51ABA3 /* MicSession.swift */; };
+		2D16BD36F5E4D0A448B24499 /* Sender.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F0E5FD57413F7AB589453A4 /* Sender.swift */; };
+		372506944C8CEBD77D298470 /* Pairing.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6FEC8CAA60A727241A0767A /* Pairing.swift */; };
+		419306987F38710165169A5B /* AudioInput.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4E562E278D8FA4082995763C /* AudioInput.swift */; };
+		44237C73F3F76CDF38B19A35 /* NearMicActivity.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = D70C0191F69B222F9BF4368C /* NearMicActivity.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		4BED9202A9EEFB093708ECF8 /* Capture.c in Sources */ = {isa = PBXBuildFile; fileRef = F5AAD742B5111E48C303FD4E /* Capture.c */; };
+		5788810F87579C1EF26B0695 /* Vault.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A0AA9CC78E3228BF3103DFE /* Vault.swift */; };
+		5E48D6C3DE5BCE6C264D24EC /* Microphone.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F4BEC8CD9466D7940484899 /* Microphone.swift */; };
+		6275711FAAE74CA8C6AD54F3 /* Vault.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A0AA9CC78E3228BF3103DFE /* Vault.swift */; };
+		6779FEBBEA5E9F6F480496C5 /* Pairings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 126FD24E41188ED5903BE34D /* Pairings.swift */; };
+		6D2153820718A393197385F9 /* Controls.swift in Sources */ = {isa = PBXBuildFile; fileRef = 31DC2FA79ED58BF7CA03633B /* Controls.swift */; };
+		747C485E0B970D6BF2FE36BD /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 85C6CC236F7E9C6C8F54036D /* Assets.xcassets */; };
+		76FD7CA1EDAE5FE80F130E7D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 54031A975C2B3D78C6FE2CA2 /* Assets.xcassets */; };
+		7DD594A9064D1FA19C8C53AD /* Status.swift in Sources */ = {isa = PBXBuildFile; fileRef = CCD9959DD2AD85BC88A340BE /* Status.swift */; };
+		7FBCB66CBD303AB27D51691F /* MicSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1C12B78F847ECCEAA51ABA3 /* MicSession.swift */; };
+		8A6DDB46DCAAB236A73EA556 /* NearMicWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = B50DC42A8AFF1D1E648AF76A /* NearMicWidget.swift */; };
+		8F41B2F9FA30452EA75F3FAD /* Controls.swift in Sources */ = {isa = PBXBuildFile; fileRef = 31DC2FA79ED58BF7CA03633B /* Controls.swift */; };
+		9E92FADBE8A63E35C3B76479 /* Receiver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57D54B9D5BCD60608B54DE9D /* Receiver.swift */; };
+		A7533A744BADCE7FCEAC0429 /* Pairings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 126FD24E41188ED5903BE34D /* Pairings.swift */; };
+		B90F17C14FD4B311F5A25BCF /* Scanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E2F55FDB6A59537433AC0B3 /* Scanner.swift */; };
+		BF6F69D001A5F38677241B9F /* Transport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 856078F8D57A2F735896A6DA /* Transport.swift */; };
+		C25BBDEDA64FFD75D5B0FE60 /* Transport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 856078F8D57A2F735896A6DA /* Transport.swift */; };
+		C2811AF68CA466DEF182A687 /* MuteCue.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8897B9C587F5CC87F53BDF52 /* MuteCue.swift */; };
+		E59FADAF35B7692AAAA0A6DB /* SessionActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89F7ECD7B85BB0FBAB83E8A4 /* SessionActivity.swift */; };
+		EA8CF17D5FF45615DDA9A1EA /* NearMicApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 82E40750A4FDD9A8D0A3AEA9 /* NearMicApp.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		DE410830429EC5B6D1A5BD13 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 5ACB9ED4EACCAD0773153340 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = FFBC5CC4D236D3A2FCA510C4;
+			remoteInfo = NearMicActivity;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		A9E47CFFACFC3C2EEBD18E9B /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				44237C73F3F76CDF38B19A35 /* NearMicActivity.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		01DF7D9B9C0DC9C68C4AFB21 /* NearMicPhone.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = NearMicPhone.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		05946E1E785C8F425D6A7E3E /* Capture.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Capture.h; sourceTree = "<group>"; };
+		0F0E5FD57413F7AB589453A4 /* Sender.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sender.swift; sourceTree = "<group>"; };
+		126FD24E41188ED5903BE34D /* Pairings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Pairings.swift; sourceTree = "<group>"; };
+		2F4BEC8CD9466D7940484899 /* Microphone.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Microphone.swift; sourceTree = "<group>"; };
+		31DC2FA79ED58BF7CA03633B /* Controls.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Controls.swift; sourceTree = "<group>"; };
+		4E562E278D8FA4082995763C /* AudioInput.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioInput.swift; sourceTree = "<group>"; };
+		4EF8C839EA3F42FF53765D27 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		54031A975C2B3D78C6FE2CA2 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		57D54B9D5BCD60608B54DE9D /* Receiver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Receiver.swift; sourceTree = "<group>"; };
+		5E2F55FDB6A59537433AC0B3 /* Scanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Scanner.swift; sourceTree = "<group>"; };
+		82E40750A4FDD9A8D0A3AEA9 /* NearMicApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NearMicApp.swift; sourceTree = "<group>"; };
+		856078F8D57A2F735896A6DA /* Transport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Transport.swift; sourceTree = "<group>"; };
+		85C6CC236F7E9C6C8F54036D /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		8897B9C587F5CC87F53BDF52 /* MuteCue.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MuteCue.swift; sourceTree = "<group>"; };
+		89F7ECD7B85BB0FBAB83E8A4 /* SessionActivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionActivity.swift; sourceTree = "<group>"; };
+		8A0AA9CC78E3228BF3103DFE /* Vault.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Vault.swift; sourceTree = "<group>"; };
+		94F32F5795B65A9B5AF16CCE /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		A34D31631A6D0715B63BEB01 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		A6FEC8CAA60A727241A0767A /* Pairing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Pairing.swift; sourceTree = "<group>"; };
+		B50DC42A8AFF1D1E648AF76A /* NearMicWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NearMicWidget.swift; sourceTree = "<group>"; };
+		C1C12B78F847ECCEAA51ABA3 /* MicSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MicSession.swift; sourceTree = "<group>"; };
+		CCD9959DD2AD85BC88A340BE /* Status.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Status.swift; sourceTree = "<group>"; };
+		D70C0191F69B222F9BF4368C /* NearMicActivity.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = NearMicActivity.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		DA03D504D02A98D564A5547A /* NearMicMac.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = NearMicMac.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		F458A20C7A93D9B9EDEFD3AF /* NearMicApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NearMicApp.swift; sourceTree = "<group>"; };
+		F5AAD742B5111E48C303FD4E /* Capture.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = Capture.c; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		041B4D2B6F8543F8C3F438E0 /* Activity */ = {
+			isa = PBXGroup;
+			children = (
+				C1C12B78F847ECCEAA51ABA3 /* MicSession.swift */,
+			);
+			path = Activity;
+			sourceTree = "<group>";
+		};
+		3DA168DCCDF4F71DFD6D6694 /* Phone */ = {
+			isa = PBXGroup;
+			children = (
+				54031A975C2B3D78C6FE2CA2 /* Assets.xcassets */,
+				F5AAD742B5111E48C303FD4E /* Capture.c */,
+				05946E1E785C8F425D6A7E3E /* Capture.h */,
+				4EF8C839EA3F42FF53765D27 /* Info.plist */,
+				2F4BEC8CD9466D7940484899 /* Microphone.swift */,
+				8897B9C587F5CC87F53BDF52 /* MuteCue.swift */,
+				F458A20C7A93D9B9EDEFD3AF /* NearMicApp.swift */,
+				5E2F55FDB6A59537433AC0B3 /* Scanner.swift */,
+				0F0E5FD57413F7AB589453A4 /* Sender.swift */,
+				89F7ECD7B85BB0FBAB83E8A4 /* SessionActivity.swift */,
+			);
+			path = Phone;
+			sourceTree = "<group>";
+		};
+		7D973773EEEC39BB6C6C9DE9 /* Mac */ = {
+			isa = PBXGroup;
+			children = (
+				85C6CC236F7E9C6C8F54036D /* Assets.xcassets */,
+				4E562E278D8FA4082995763C /* AudioInput.swift */,
+				94F32F5795B65A9B5AF16CCE /* Info.plist */,
+				82E40750A4FDD9A8D0A3AEA9 /* NearMicApp.swift */,
+				57D54B9D5BCD60608B54DE9D /* Receiver.swift */,
+			);
+			path = Mac;
+			sourceTree = "<group>";
+		};
+		85F9992475B4BD961D24A844 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				31DC2FA79ED58BF7CA03633B /* Controls.swift */,
+				A6FEC8CAA60A727241A0767A /* Pairing.swift */,
+				126FD24E41188ED5903BE34D /* Pairings.swift */,
+				CCD9959DD2AD85BC88A340BE /* Status.swift */,
+				856078F8D57A2F735896A6DA /* Transport.swift */,
+				8A0AA9CC78E3228BF3103DFE /* Vault.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		AF1E42C24F6720263D43DA61 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				D70C0191F69B222F9BF4368C /* NearMicActivity.appex */,
+				DA03D504D02A98D564A5547A /* NearMicMac.app */,
+				01DF7D9B9C0DC9C68C4AFB21 /* NearMicPhone.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		AF25E68819464247415091D2 = {
+			isa = PBXGroup;
+			children = (
+				041B4D2B6F8543F8C3F438E0 /* Activity */,
+				7D973773EEEC39BB6C6C9DE9 /* Mac */,
+				3DA168DCCDF4F71DFD6D6694 /* Phone */,
+				85F9992475B4BD961D24A844 /* Shared */,
+				D120E683083AD39ED4F629F9 /* Widget */,
+				AF1E42C24F6720263D43DA61 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		D120E683083AD39ED4F629F9 /* Widget */ = {
+			isa = PBXGroup;
+			children = (
+				A34D31631A6D0715B63BEB01 /* Info.plist */,
+				B50DC42A8AFF1D1E648AF76A /* NearMicWidget.swift */,
+			);
+			path = Widget;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		69DE9CF0E7C62F80BAC8C1CB /* NearMicMac */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 48FD633904DD39B5FFBA23B2 /* Build configuration list for PBXNativeTarget "NearMicMac" */;
+			buildPhases = (
+				E2B1E16A7E41E3BEDC43D805 /* Sources */,
+				E61864B9C8B416A5C9F4930E /* Resources */,
+				8C8A1966CA909E0E11003F30 /* Package virtual input */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = NearMicMac;
+			packageProductDependencies = (
+			);
+			productName = NearMicMac;
+			productReference = DA03D504D02A98D564A5547A /* NearMicMac.app */;
+			productType = "com.apple.product-type.application";
+		};
+		AD7D3E4BE23E258D9B1C9A7C /* NearMicPhone */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 46A39D0354EE323936383CC5 /* Build configuration list for PBXNativeTarget "NearMicPhone" */;
+			buildPhases = (
+				C1EC5C0896F0BC0F55B1D96C /* Sources */,
+				34799D81C672460D24FE7569 /* Resources */,
+				A9E47CFFACFC3C2EEBD18E9B /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				C57ED945A3D9D8C92A36D836 /* PBXTargetDependency */,
+			);
+			name = NearMicPhone;
+			packageProductDependencies = (
+			);
+			productName = NearMicPhone;
+			productReference = 01DF7D9B9C0DC9C68C4AFB21 /* NearMicPhone.app */;
+			productType = "com.apple.product-type.application";
+		};
+		FFBC5CC4D236D3A2FCA510C4 /* NearMicActivity */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 6E87054035537832CDA6DB25 /* Build configuration list for PBXNativeTarget "NearMicActivity" */;
+			buildPhases = (
+				7011E5A9C443C880E8FABAD1 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = NearMicActivity;
+			packageProductDependencies = (
+			);
+			productName = NearMicActivity;
+			productReference = D70C0191F69B222F9BF4368C /* NearMicActivity.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		5ACB9ED4EACCAD0773153340 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					AD7D3E4BE23E258D9B1C9A7C = {
+						ProvisioningStyle = Automatic;
+					};
+					FFBC5CC4D236D3A2FCA510C4 = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = DE9036D22B97F94E1C5754CE /* Build configuration list for PBXProject "NearMic" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = AF25E68819464247415091D2;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = AF1E42C24F6720263D43DA61 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				69DE9CF0E7C62F80BAC8C1CB /* NearMicMac */,
+				AD7D3E4BE23E258D9B1C9A7C /* NearMicPhone */,
+				FFBC5CC4D236D3A2FCA510C4 /* NearMicActivity */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		34799D81C672460D24FE7569 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				76FD7CA1EDAE5FE80F130E7D /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E61864B9C8B416A5C9F4930E /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				747C485E0B970D6BF2FE36BD /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		8C8A1966CA909E0E11003F30 /* Package virtual input */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"$(SRCROOT)/Driver/NearMic.c",
+				"$(SRCROOT)/Driver/Info.plist",
+				"$(SRCROOT)/Scripts/driver.sh",
+			);
+			name = "Package virtual input";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/NearMicInput.pkg",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"$SRCROOT/Scripts/driver.sh\" \"$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/NearMicInput.pkg\"\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		7011E5A9C443C880E8FABAD1 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2182AD104C2EF5C563D17BDA /* MicSession.swift in Sources */,
+				8A6DDB46DCAAB236A73EA556 /* NearMicWidget.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C1EC5C0896F0BC0F55B1D96C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4BED9202A9EEFB093708ECF8 /* Capture.c in Sources */,
+				6D2153820718A393197385F9 /* Controls.swift in Sources */,
+				7FBCB66CBD303AB27D51691F /* MicSession.swift in Sources */,
+				5E48D6C3DE5BCE6C264D24EC /* Microphone.swift in Sources */,
+				C2811AF68CA466DEF182A687 /* MuteCue.swift in Sources */,
+				1A6634B9D116E4B9E3967CAA /* NearMicApp.swift in Sources */,
+				044423AEF382E42EE33C5DBE /* Pairing.swift in Sources */,
+				6779FEBBEA5E9F6F480496C5 /* Pairings.swift in Sources */,
+				B90F17C14FD4B311F5A25BCF /* Scanner.swift in Sources */,
+				2D16BD36F5E4D0A448B24499 /* Sender.swift in Sources */,
+				E59FADAF35B7692AAAA0A6DB /* SessionActivity.swift in Sources */,
+				028F7C89082E3A45823D3F07 /* Status.swift in Sources */,
+				BF6F69D001A5F38677241B9F /* Transport.swift in Sources */,
+				5788810F87579C1EF26B0695 /* Vault.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E2B1E16A7E41E3BEDC43D805 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				419306987F38710165169A5B /* AudioInput.swift in Sources */,
+				8F41B2F9FA30452EA75F3FAD /* Controls.swift in Sources */,
+				EA8CF17D5FF45615DDA9A1EA /* NearMicApp.swift in Sources */,
+				372506944C8CEBD77D298470 /* Pairing.swift in Sources */,
+				A7533A744BADCE7FCEAC0429 /* Pairings.swift in Sources */,
+				9E92FADBE8A63E35C3B76479 /* Receiver.swift in Sources */,
+				7DD594A9064D1FA19C8C53AD /* Status.swift in Sources */,
+				C25BBDEDA64FFD75D5B0FE60 /* Transport.swift in Sources */,
+				6275711FAAE74CA8C6AD54F3 /* Vault.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		C57ED945A3D9D8C92A36D836 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = FFBC5CC4D236D3A2FCA510C4 /* NearMicActivity */;
+			targetProxy = DE410830429EC5B6D1A5BD13 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		0EA8C3357B38179679F10B30 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 5;
+				INFOPLIST_FILE = Phone/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.3;
+				PRODUCT_BUNDLE_IDENTIFIER = app.nearmic.phone;
+				SDKROOT = iphoneos;
+				SWIFT_OBJC_BRIDGING_HEADER = Phone/Capture.h;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		44124680C4FB3C59F428CB57 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "-";
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_FILE = Mac/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.nearmic.desktop;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		70EA186CA5DC86FD20FE9CA0 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 4;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.2.1;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = NearMic;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		84B78FBCCB4C9C2E8D721C76 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				ASSETCATALOG_COMPILER_APPICON_NAME = "";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 5;
+				INFOPLIST_FILE = Widget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.3;
+				PRODUCT_BUNDLE_IDENTIFIER = app.nearmic.phone.activity;
+				PRODUCT_NAME = NearMicActivity;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) NEARMIC_WIDGET";
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		8757262F41611AA1DDDF776E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				ASSETCATALOG_COMPILER_APPICON_NAME = "";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 5;
+				INFOPLIST_FILE = Widget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.3;
+				PRODUCT_BUNDLE_IDENTIFIER = app.nearmic.phone.activity;
+				PRODUCT_NAME = NearMicActivity;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) NEARMIC_WIDGET";
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		A0530F2D5CDCF4834A8576C5 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "-";
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_FILE = Mac/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = app.nearmic.desktop;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		CAB8E6A9C0E3A27F7A59B72C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 5;
+				INFOPLIST_FILE = Phone/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.3;
+				PRODUCT_BUNDLE_IDENTIFIER = app.nearmic.phone;
+				SDKROOT = iphoneos;
+				SWIFT_OBJC_BRIDGING_HEADER = Phone/Capture.h;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		EC2D454191C9BF176732353E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 4;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.2.1;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = NearMic;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		46A39D0354EE323936383CC5 /* Build configuration list for PBXNativeTarget "NearMicPhone" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0EA8C3357B38179679F10B30 /* Debug */,
+				CAB8E6A9C0E3A27F7A59B72C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		48FD633904DD39B5FFBA23B2 /* Build configuration list for PBXNativeTarget "NearMicMac" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				44124680C4FB3C59F428CB57 /* Debug */,
+				A0530F2D5CDCF4834A8576C5 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		6E87054035537832CDA6DB25 /* Build configuration list for PBXNativeTarget "NearMicActivity" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8757262F41611AA1DDDF776E /* Debug */,
+				84B78FBCCB4C9C2E8D721C76 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		DE9036D22B97F94E1C5754CE /* Build configuration list for PBXProject "NearMic" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				EC2D454191C9BF176732353E /* Debug */,
+				70EA186CA5DC86FD20FE9CA0 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 5ACB9ED4EACCAD0773153340 /* Project object */;
+}
