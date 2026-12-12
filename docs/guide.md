@@ -8,6 +8,8 @@
 2. Open the package and follow the installer. It needs administrator approval to install NearMic in Applications and the virtual input in `/Library/Audio/Plug-Ins/HAL/NearMic.driver`.
 3. Restart once to load the input, then open **Applications → NearMic**. Leave its QR code on screen.
 
+Closing the window keeps NearMic running in the menu bar. Click the blue waveform icon to check the connection, mute, reopen the window or quit. NearMic stays out of the Dock.
+
 **If macOS blocks the installer** — The package is unsigned and hasn’t been notarized by Apple. Only proceed if you trust this project and downloaded the file from [this repository’s releases](https://github.com/saphitv/nearmic/releases/latest). After trying to open it, use **System Settings → Privacy & Security → Open Anyway** for this package if offered. [Apple explains the risks and steps](https://support.apple.com/en-us/102445). If your Mac reports malware or a damaged file, stop. Never disable Gatekeeper.
 
 To check a download for corruption, save [SHA256SUMS](https://github.com/saphitv/nearmic/releases/latest/download/SHA256SUMS) beside it and run `shasum -a 256 -c SHA256SUMS --ignore-missing` in that folder.

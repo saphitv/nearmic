@@ -25,17 +25,41 @@ final class Desktop: ObservableObject {
 struct NearMicApp: App {
     @StateObject var model = Desktop()
     @Environment(\.openWindow) var openWindow
+
+    private static let menuIcon: NSImage = {
+        let icon = NSWorkspace.shared.icon(forFile: Bundle.main.bundlePath)
+        icon.size = NSSize(width: 22, height: 22)
+        return icon
+    }()
+
+    private var menuStatus: String {
+        let state = model.state
+        if state.problem != nil { return "Check NearMic settings" }
+        if !state.paired { return "Pair your iPhone" }
+        if !state.available { return "Mac input unavailable" }
+        if !state.connected { return "Waiting for iPhone" }
+        if state.muted { return "Muted on Mac" }
+        if state.peer == .muted { return "Muted on iPhone" }
+        return state.live ? "Microphone live" : "Waiting for microphone"
+    }
+
     var body: some Scene {
         Window("NearMic", id: "main") { DesktopView(model: model) }
             .windowStyle(.hiddenTitleBar).windowResizability(.contentSize)
-        MenuBarExtra("NearMic", systemImage: model.state.live ? "mic.fill" : "mic.slash") {
+        MenuBarExtra {
+            Text(menuStatus)
+            Divider()
             Button("Open NearMic") {
                 openWindow(id: "main")
-                NSApp.activate(ignoringOtherApps: true)
+                NSApp.activate()
             }
             if model.state.paired { Button(model.state.muted ? "Unmute" : "Mute", action: model.toggle) }
             Divider()
             Button("Quit NearMic") { NSApp.terminate(nil) }
+        } label: {
+            Image(nsImage: Self.menuIcon)
+                .renderingMode(.original)
+                .accessibilityLabel("NearMic")
         }
     }
 }

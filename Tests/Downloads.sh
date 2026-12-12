@@ -10,6 +10,8 @@ pkgutil --expand-full "$downloads/NearMic-Mac.pkg" "$work/pkg"
 payload="$work/pkg/Components.pkg/Payload"
 app="$payload/Applications/NearMic.app"
 driver="$payload/Library/Audio/Plug-Ins/HAL/NearMic.driver"
+test "$(plutil -extract LSUIElement raw "$app/Contents/Info.plist")" = true
+test -f "$app/Contents/Resources/AppIcon.icns"
 for bundle in "$app" "$driver"; do
     codesign --verify --deep --strict "$bundle"
     for cpu in arm64 x86_64; do lipo "$bundle/Contents/MacOS/NearMic" -verify_arch "$cpu"; done

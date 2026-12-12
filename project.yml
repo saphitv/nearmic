@@ -20,6 +20,8 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: app.nearmic.desktop
+        MARKETING_VERSION: "1.3.1"
+        CURRENT_PROJECT_VERSION: "6"
         CODE_SIGN_IDENTITY: "-"
         ENABLE_HARDENED_RUNTIME: YES
     info:
@@ -30,6 +32,7 @@ targets:
         NSLocalNetworkUsageDescription: NearMic receives encrypted audio from your paired iPhone.
         NSBonjourServices: ["_nearmic._tcp", "_nearmic-r._tcp"]
         NSPrincipalClass: NSApplication
+        LSUIElement: true
         LSApplicationCategoryType: public.app-category.utilities
     postBuildScripts:
       - name: Package virtual input
