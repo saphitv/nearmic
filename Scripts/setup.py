@@ -1,10 +1,12 @@
 """Local Xcode setup. All provisioning and authentication stay with Apple tools."""
 import argparse
+from datetime import datetime, timezone
 import json
 import os
 from pathlib import Path
 import plistlib
 import re
+import ssl
 import subprocess
 import sys
 import tempfile
@@ -106,6 +108,39 @@ def build(scheme, destination, *options):
     return app
 
 
+def signing_dates(bundle):
+    # Inspect the leaf that actually signed this executable. A provisioning
+    # profile can include other developers' certificates with different dates.
+    profile = subprocess.check_output(
+        ["/usr/bin/security", "cms", "-D", "-i", bundle / "embedded.mobileprovision"],
+        stderr=subprocess.DEVNULL)
+    expires = plistlib.loads(profile)["ExpirationDate"].replace(tzinfo=timezone.utc)
+    with tempfile.TemporaryDirectory() as temp:
+        prefix = str(Path(temp) / "cert")
+        subprocess.run(["/usr/bin/codesign", "-d", "--extract-certificates=" + prefix, bundle],
+                       check=True, stderr=subprocess.DEVNULL)
+        end = subprocess.check_output(
+            ["/usr/bin/openssl", "x509", "-inform", "der", "-in", prefix + "0", "-noout", "-enddate"],
+            text=True, stderr=subprocess.DEVNULL).strip()
+    cert_time = ssl.cert_time_to_seconds(end.removeprefix("notAfter="))
+    return expires, datetime.fromtimestamp(cert_time, timezone.utc)
+
+
+def renewal_note(app):
+    try:
+        bundles = [app, *(app / "PlugIns").glob("*.appex")]
+        dates = [signing_dates(bundle) for bundle in bundles]
+        profile = min(pair[0] for pair in dates).astimezone()
+        cert = min(pair[1] for pair in dates).astimezone()
+        return (f"iPhone profile expires {profile:%Y-%m-%d %H:%M %Z}. "
+                f"Signing certificate expires {cert:%Y-%m-%d %H:%M %Z}.\n"
+                "Run this setup again before the earlier date using the same Apple team.")
+    except (OSError, ValueError, KeyError, TypeError, AttributeError, subprocess.CalledProcessError):
+        # An optional date check must never turn a successful install into an error.
+        return ("Signing dates unavailable. Free Personal Team profiles normally last seven days. "
+                "Run this setup again with the same Apple team to renew.")
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--check", action="store_true", help="check prerequisites without building or installing")
@@ -157,7 +192,7 @@ def main():
     subprocess.run(["open", desktop], check=True)
     print("Installed! If NearMic asks, choose Install input and restart your Mac once.")
     print("Open NearMic on your iPhone. Scan the Mac's QR code the first time.")
-    print("To renew a free signing profile, run this same setup again.")
+    print(renewal_note(app))
 
 
 if __name__ == "__main__":

@@ -24,7 +24,12 @@ This option avoids installing Xcode. AltStore Classic is a third-party tool that
 2. Leave AltServer running. On the iPhone, [download NearMic-iPhone.ipa](https://github.com/saphitv/nearmic/releases/latest/download/NearMic-iPhone.ipa) to Files. In **AltStore Classic → My Apps**, tap **+** and select the file. Keep the extension if prompted so the Live Activity works.
 3. Open NearMic on the phone and [pair your Mac](#pair-your-mac).
 
-**Renewal** — Free signing lasts seven days. Keep AltServer running on the same Wi-Fi with Wi-Fi syncing enabled, or connect by cable. AltStore [tries to refresh in the background](https://faq.altstore.io/altstore-classic/your-altstore). Use **My Apps → Refresh All** before expiry if needed.
+### Renewal
+
+The Mac app has no weekly renewal. On iPhone, iOS blocks launch when the provisioning profile expires. There’s no “Open Anyway” option for an expired profile. Each user renews their own installation. The GitHub release can stay the same.
+
+- **AltStore Classic** — Free signing lasts seven days. [Start AltServer at login](https://faq.altstore.io/altstore-classic/altserver) and keep your Mac reachable over Wi-Fi with Wi-Fi syncing enabled, or connect by cable. AltStore [tries to refresh in the background](https://faq.altstore.io/altstore-classic/your-altstore). Check **My Apps** and tap **Refresh All** if expiry is near.
+- **Xcode** — Apple documents a [seven-day limit for free Personal Teams](https://developer.apple.com/help/account/basics/about-your-developer-account/). Setup reports the profile and certificate dates for your signed build when available. Plan to rerun setup before the earlier date. Use the same Apple team and keep the existing app installed to preserve pairings. If it already expired, reconnect your iPhone and rerun setup.
 
 ## Xcode setup
 
@@ -35,7 +40,7 @@ This option can install both apps from source. If you already installed the Mac 
 3. [Download the source ZIP](https://github.com/saphitv/nearmic/archive/refs/heads/main.zip), extract it, and double-click **Set Up NearMic.command** on the Mac. Review the selected phone and team, then press Return. Xcode handles signing. The script never asks for your Apple password.
 4. If the Mac app shows **Install input**, click it, approve the installer and restart once. If the iPhone asks you to trust your developer profile, open **Settings → General → VPN & Device Management** and verify your own account.
 
-Keep the extracted folder. Run **Set Up NearMic.command** again to renew your [free seven-day profile](https://developer.apple.com/help/account/basics/about-your-developer-account/) without deleting the app. To check prerequisites without installing, run `"./Set Up NearMic.command" --check` in that folder.
+Keep the extracted folder for [renewal](#renewal). To check prerequisites without installing, run `"./Set Up NearMic.command" --check` in that folder.
 
 ### Building from source
 

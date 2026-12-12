@@ -13,10 +13,19 @@ Use your iPhone as a wireless microphone for one or more Macs. Scan a QR code on
 You’ll need macOS 14+ and an iPhone running iOS 17+. No paid Apple membership required.
 
 1. **Mac** — [Download the installer](https://github.com/saphitv/nearmic/releases/latest/download/NearMic-Mac.pkg). It installs the app and microphone together. [Read this if macOS blocks it](docs/guide.md#mac). Restart once, then open NearMic.
-2. **iPhone** — [Download the IPA](https://github.com/saphitv/nearmic/releases/latest/download/NearMic-iPhone.ipa) and open it with [AltStore Classic](docs/guide.md#iphone). Free signing needs a refresh every seven days. Prefer Apple’s tools? [Use the Xcode setup instead](docs/guide.md#xcode-setup).
+2. **iPhone** — [Download the IPA](https://github.com/saphitv/nearmic/releases/latest/download/NearMic-iPhone.ipa) and open it with [AltStore Classic](docs/guide.md#iphone). Free signing lasts seven days. [AltStore can refresh it automatically](docs/guide.md#renewal). Prefer Apple’s tools? [Use the Xcode setup instead](docs/guide.md#xcode-setup).
 3. **Pair** — On the same Wi-Fi, scan the Mac’s QR code in NearMic on your iPhone. Choose **NearMic** as your microphone in any Mac app.
 
-Mute from your iPhone or its Lock Screen to silence every connected Mac. Muting on a Mac affects only that Mac.
+### Ask your agent
+
+Copy this into a coding agent on your Mac with your iPhone connected.
+
+```text
+Install NearMic from https://github.com/saphitv/nearmic on my Mac and iPhone.
+Review docs/guide.md and the setup scripts. Build from source with Xcode
+using Set Up NearMic.command. Keep existing pairings and security settings.
+Guide me through approvals and pairing, then tell me when to renew.
+```
 
 [Setup and troubleshooting](docs/guide.md) · [Using several Macs](docs/guide.md#using-several-macs) · [Privacy and limits](docs/guide.md#design-and-limits)
 
