@@ -4,10 +4,19 @@ import ServiceManagement
 
 final class Desktop: ObservableObject {
     @Published var state = Status()
+    @Published var managing = false
     @Published var history = Array(repeating: 0.0, count: 25)
     let receiver = Receiver()
     init() {
-        receiver.update = { [weak self] status in DispatchQueue.main.async { self?.state = status } }
+        receiver.update = { [weak self] status in
+            DispatchQueue.main.async {
+                guard let self else { return }
+                if self.state.activeDevice?.id != status.activeDevice?.id {
+                    self.history = Array(repeating: 0, count: 25)
+                }
+                self.state = status
+            }
+        }
         receiver.meter = { [weak self] value in
             DispatchQueue.main.async {
                 guard let self else { return }
@@ -17,7 +26,14 @@ final class Desktop: ObservableObject {
         Transport.queue.async { [receiver] in receiver.start() }
     }
     func toggle() { Transport.queue.async { [receiver] in receiver.toggle() } }
-    func forget() { Transport.queue.async { [receiver] in receiver.forget() } }
+    func forget(_ device: PairedDevice) { Transport.queue.async { [receiver] in receiver.forget(device.id) } }
+    func select(_ device: PairedDevice) { Transport.queue.async { [receiver] in receiver.select(device.id) } }
+    func setFallback(_ on: Bool) { Transport.queue.async { [receiver] in receiver.setFallback(on) } }
+    func pair() {
+        managing = true
+        Transport.queue.async { [receiver] in receiver.beginPairing() }
+    }
+    func cancelPairing() { Transport.queue.async { [receiver] in receiver.cancelAdditionalPairing() } }
     func retry() { Transport.queue.async { [receiver] in receiver.listen() } }
 }
 
@@ -35,11 +51,11 @@ struct NearMicApp: App {
     private var menuStatus: String {
         let state = model.state
         if state.problem != nil { return "Check NearMic settings" }
-        if !state.paired { return "Pair your iPhone" }
+        if !state.paired { return "Pair an iPhone or iPad" }
         if !state.available { return "Mac input unavailable" }
-        if !state.connected { return "Waiting for iPhone" }
+        if !state.connected { return state.devices.contains(where: { $0.connected }) ? "Choose a microphone" : "Waiting for a device" }
         if state.muted { return "Muted on Mac" }
-        if state.peer == .muted { return "Muted on iPhone" }
+        if state.peer == .muted { return "Muted on device" }
         return state.live ? "Microphone live" : "Waiting for microphone"
     }
 
@@ -49,6 +65,26 @@ struct NearMicApp: App {
         MenuBarExtra {
             Text(menuStatus)
             Divider()
+            ForEach(model.state.devices) { device in
+                Button {
+                    model.select(device)
+                } label: {
+                    if device.selected {
+                        Label(device.name, systemImage: "checkmark")
+                    } else {
+                        Text(device.name + " · " + device.summary)
+                    }
+                }
+                .disabled(!device.connected)
+            }
+            if model.state.paired {
+                Button("Pair Another Device…") {
+                    openWindow(id: "main")
+                    NSApp.activate()
+                    model.pair()
+                }
+                Divider()
+            }
             Button("Open NearMic") {
                 openWindow(id: "main")
                 NSApp.activate()
@@ -67,8 +103,7 @@ struct NearMicApp: App {
 struct DesktopView: View {
     @ObservedObject var model: Desktop
     @AppStorage("orbitTheme") private var theme = OrbitTheme.glacier
-    @State private var managing = false
-    @State private var forget = false
+    @State private var forgetting: PairedDevice?
     @State private var login = SMAppService.mainApp.status == .enabled
     @State private var settingsError = false
     @State private var inputInstalled = Self.hasInput()
@@ -83,7 +118,7 @@ struct DesktopView: View {
             OrbitBackdrop(theme: theme, live: state.live)
             if state.paired && state.available && state.problem == nil {
                 LiveControls(state: state, history: model.history, theme: theme,
-                             toggle: model.toggle, manage: { managing = true })
+                             toggle: model.toggle, manage: { model.managing = true })
                     .overlay(alignment: .top) {
                         Text("NearMic")
                             .font(.system(size: 17, weight: .semibold, design: .rounded))
@@ -98,11 +133,13 @@ struct DesktopView: View {
         .foregroundStyle(theme.ink)
         .tint(theme.face)
         .preferredColorScheme(theme.scheme)
-        .onChange(of: state.paired) { _, _ in managing = false }
+        .onChange(of: state.paired) { _, _ in model.managing = false }
         .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
             if !state.available { inputInstalled = Self.hasInput() }
         }
-        .sheet(isPresented: $managing) { settings }
+        .sheet(isPresented: $model.managing, onDismiss: model.cancelPairing) {
+            if state.paired && state.pairing { pairingSheet } else { settings }
+        }
         .alert("Couldn’t open the input installer", isPresented: $settingsError) {
             Button("OK") {}
         }
@@ -119,49 +156,102 @@ struct DesktopView: View {
         })
     }
 
+    private var pairingSheet: some View {
+        VStack(spacing: 14) {
+            Text("Add a microphone").font(.title2.bold())
+            Text("Scan with NearMic on your iPhone or iPad.")
+                .foregroundStyle(.secondary)
+            if let code = state.code {
+                QRCode(code: code)
+            } else if state.problem != nil {
+                Text("Check Local Network access and try again.").frame(height: 253)
+            } else {
+                ProgressView().frame(height: 253)
+            }
+            Button("Cancel", action: model.cancelPairing).keyboardShortcut(.cancelAction)
+        }
+        .padding(20).frame(width: 346)
+        .background(theme.base).foregroundStyle(theme.ink).preferredColorScheme(theme.scheme)
+    }
+
+    private func deviceRow(_ device: PairedDevice) -> some View {
+        HStack(spacing: 10) {
+            Button {
+                model.select(device)
+            } label: {
+                HStack(spacing: 10) {
+                    Image(systemName: device.isPad ? "ipad" : "iphone")
+                        .font(.system(size: 18)).frame(width: 22)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(device.name).fontWeight(.medium).lineLimit(1)
+                        Text(device.summary).font(.caption).foregroundStyle(.secondary)
+                    }
+                    Spacer()
+                    if device.selected {
+                        Image(systemName: "checkmark").foregroundStyle(theme.face)
+                    } else if device.connected {
+                        Text("Use").foregroundStyle(theme.face)
+                    }
+                }.contentShape(Rectangle())
+            }
+            .buttonStyle(.plain).disabled(!device.connected)
+            .accessibilityLabel(device.name + ", " + device.summary)
+            Button("Forget…", role: .destructive) { forgetting = device }
+                .accessibilityLabel("Forget " + device.name)
+        }.frame(height: 46)
+    }
+
     private var settings: some View {
         VStack(spacing: 0) {
             HStack {
                 Text("Settings").font(.system(size: 18, weight: .semibold))
                 Spacer()
-                Button("Done") { managing = false }.keyboardShortcut(.cancelAction)
+                Button("Done") { model.managing = false }.keyboardShortcut(.cancelAction)
+            }.padding(.bottom, 12)
+            if state.paired {
+                ScrollView {
+                    VStack(spacing: 0) {
+                        ForEach(state.devices) { device in deviceRow(device) }
+                    }
+                }.frame(height: CGFloat(min(2, state.devices.count)) * 46)
+                Button(action: model.pair) {
+                    Label("Pair Another Device", systemImage: "plus")
+                        .frame(maxWidth: .infinity, minHeight: 30)
+                }.padding(.vertical, 8)
+                if state.devices.count > 1 {
+                    Toggle(isOn: Binding(get: { state.fallback }, set: model.setFallback)) {
+                        VStack(alignment: .leading, spacing: 3) {
+                            Text("Automatic fallback").fontWeight(.medium)
+                            Text("Use another ready mic if this one disconnects.")
+                                .font(.caption).foregroundStyle(.secondary)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }.frame(maxWidth: .infinity, alignment: .leading)
+                    }.toggleStyle(.switch).controlSize(.small).padding(.vertical, 8)
+                }
+            } else {
+                Button("New Pairing Code") { model.retry(); model.managing = false }.padding(.vertical, 10)
             }
-            .padding(.bottom, 22)
-            PalettePicker(theme: $theme).padding(.bottom, 16)
-            Divider()
+            Divider().padding(.vertical, 10)
+            PalettePicker(theme: $theme).padding(.vertical, 6)
+            Divider().padding(.vertical, 10)
             HStack {
                 Text("Open at Login").fontWeight(.medium)
                 Spacer()
                 Toggle("Open at Login", isOn: loginBinding)
                     .labelsHidden().toggleStyle(.switch).controlSize(.small)
-            }.frame(height: 54)
-            Divider()
-            HStack(spacing: 9) {
-                if state.paired {
-                    Image(systemName: "iphone").font(.system(size: 18))
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text("iPhone").fontWeight(.medium)
-                        Text(state.connected ? "Connected" : "Offline").font(.caption).foregroundStyle(.secondary)
-                    }
-                    Spacer()
-                    Button("Forget…", role: .destructive) { forget = true }
-                        .accessibilityLabel("Forget iPhone")
-                } else {
-                    Text("Pairing").fontWeight(.medium)
-                    Spacer()
-                    Button("New Code") { model.retry(); managing = false }
-                }
-            }.frame(height: 54).padding(.top, 4)
+            }.frame(height: 32)
         }
-        .padding(.horizontal, 24).padding(.top, 22).padding(.bottom, 12)
-        .frame(width: 346)
+        .padding(.horizontal, 22).padding(.vertical, 18)
+        .frame(width: 348)
         .background(theme.base)
         .foregroundStyle(theme.ink).tint(theme.face).preferredColorScheme(theme.scheme)
         .onAppear { login = SMAppService.mainApp.status == .enabled }
-        .alert("Forget iPhone?", isPresented: $forget) {
+        .alert("Forget \(forgetting?.name ?? "device")?", isPresented: Binding(
+            get: { forgetting != nil }, set: { if !$0 { forgetting = nil } }
+        ), presenting: forgetting) { device in
             Button("Cancel", role: .cancel) {}
-            Button("Forget", role: .destructive) { model.forget() }
-        } message: { Text("This Mac will disconnect and be removed from the iPhone when both apps are online. Other Macs stay connected.") }
+            Button("Forget", role: .destructive) { model.forget(device) }
+        } message: { _ in Text("Both devices will forget this pairing when online. Other pairings stay saved.") }
         .alert("Check Login Items", isPresented: $loginError) {
             Button("Open System Settings") { SMAppService.openSystemSettingsLoginItems() }
             Button("Cancel", role: .cancel) {}
@@ -191,18 +281,18 @@ struct DesktopView: View {
                     .frame(width: 210, height: 44).background(theme.face, in: Capsule())
                     .opacity(inputInstalled ? 0.75 : 1) }.buttonStyle(.plain)
             } else if let code = state.code {
-                Text("Pair your iPhone").font(.system(size: 28, weight: .semibold, design: .rounded))
-                Text("Open NearMic on your iPhone and scan this code.")
+                Text("Pair a microphone").font(.system(size: 28, weight: .semibold, design: .rounded))
+                Text("Scan this code with NearMic on your iPhone or iPad.")
                     .font(.system(size: 16)).foregroundStyle(.secondary)
                     .multilineTextAlignment(.center).frame(width: 265).padding(.top, 8)
                 QRCode(code: code).padding(.vertical, 20)
                 Label("Keep this code private", systemImage: "lock.fill")
                     .font(.system(size: 13)).foregroundStyle(.secondary)
-                Link("Get the iPhone app", destination: URL(string: "https://github.com/saphitv/nearmic/blob/main/docs/guide.md#iphone")!)
+                Link("Get the iPhone and iPad app", destination: URL(string: "https://github.com/saphitv/nearmic/blob/main/docs/guide.md#iphone")!)
                     .font(.callout).padding(.top, 10)
             } else { ProgressView() }
             Spacer()
-            Button("Settings") { managing = true }.buttonStyle(.plain).foregroundStyle(theme.face)
+            Button("Settings") { model.managing = true }.buttonStyle(.plain).foregroundStyle(theme.face)
         }.padding(24)
     }
 

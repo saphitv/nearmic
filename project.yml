@@ -7,8 +7,8 @@ settings:
   base:
     SWIFT_VERSION: "5.0"
     NEARMIC_PHONE_ID: app.nearmic.phone
-    MARKETING_VERSION: "1.3"
-    CURRENT_PROJECT_VERSION: "5"
+    MARKETING_VERSION: "1.4"
+    CURRENT_PROJECT_VERSION: "7"
     ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
     PRODUCT_NAME: NearMic
     ENABLE_USER_SCRIPT_SANDBOXING: NO
@@ -20,8 +20,6 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: app.nearmic.desktop
-        MARKETING_VERSION: "1.3.1"
-        CURRENT_PROJECT_VERSION: "6"
         CODE_SIGN_IDENTITY: "-"
         ENABLE_HARDENED_RUNTIME: YES
     info:
@@ -29,7 +27,7 @@ targets:
       properties:
         CFBundleShortVersionString: "$(MARKETING_VERSION)"
         CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
-        NSLocalNetworkUsageDescription: NearMic receives encrypted audio from your paired iPhone.
+        NSLocalNetworkUsageDescription: NearMic receives encrypted audio from your paired iPhone or iPad.
         NSBonjourServices: ["_nearmic._tcp", "_nearmic-r._tcp"]
         NSPrincipalClass: NSApplication
         LSUIElement: true
@@ -55,7 +53,7 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: $(NEARMIC_PHONE_ID)
         SWIFT_OBJC_BRIDGING_HEADER: Phone/Capture.h
-        TARGETED_DEVICE_FAMILY: "1"
+        TARGETED_DEVICE_FAMILY: "1,2"
         CODE_SIGN_STYLE: Automatic
     info:
       path: Phone/Info.plist
@@ -69,6 +67,7 @@ targets:
         NSBonjourServices: ["_nearmic._tcp", "_nearmic-r._tcp"]
         UIBackgroundModes: [audio]
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UISupportedInterfaceOrientations~ipad: [UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
         UILaunchScreen: {}
         UIApplicationSceneManifest:
           UIApplicationSupportsMultipleScenes: false
@@ -83,7 +82,7 @@ targets:
         ASSETCATALOG_COMPILER_APPICON_NAME: ""
         SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) NEARMIC_WIDGET"
         APPLICATION_EXTENSION_API_ONLY: YES
-        TARGETED_DEVICE_FAMILY: "1"
+        TARGETED_DEVICE_FAMILY: "1,2"
         SKIP_INSTALL: YES
         CODE_SIGN_STYLE: Automatic
     info:

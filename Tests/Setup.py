@@ -15,10 +15,13 @@ def phone(kind="iPhone", reality="physical", pairing="paired", transport="wired"
 
 
 wired = phone()
+ipad = phone(kind="iPad")
+offline = phone(kind="iPad", transport=None, tunnel="unavailable")
+del offline["hardwareProperties"]["reality"]
 wifi = phone(transport="localNetwork", tunnel="connected")
 assert setup.connected_phones([phone(kind="Apple Watch"), phone(reality="simulated"),
                                phone(pairing="unpaired"), phone(transport="localNetwork"),
-                               wired, wifi]) == [wired, wifi]
+                               offline, wired, wifi, ipad]) == [wired, wifi, ipad]
 with patch("builtins.input", side_effect=["3", "2"]):
     assert setup.choose(["A", "B"], "test team", str) == "B"
 with patch("Scripts.setup.device_info") as info:
@@ -29,7 +32,7 @@ with patch("Scripts.setup.device_info") as info:
     assert setup.phone_id("test", "ABCDEFGHIJ") == unique
     info.side_effect = [{"apps": []}, {"apps": [{"bundleIdentifier": setup.BASE}]}]
     assert setup.phone_id("test", "ABCDEFGHIJ") == setup.BASE
-print("PASS  eligible iPhones, team choice, new installs and original pairing identity")
+print("PASS  eligible iPhones and iPads, team choice, new installs and original pairing identity")
 
 with tempfile.TemporaryDirectory() as folder:
     app = Path(folder) / "NearMic.app"

@@ -28,7 +28,7 @@
 		<string>_nearmic-r._tcp</string>
 	</array>
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>NearMic receives encrypted audio from your paired iPhone.</string>
+	<string>NearMic receives encrypted audio from your paired iPhone or iPad.</string>
 	<key>NSPrincipalClass</key>
 	<string>NSApplication</string>
 </dict>

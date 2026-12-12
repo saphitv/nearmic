@@ -37,6 +37,18 @@ enum Transport {
 // A status is also the heartbeat when no audio is flowing.
 enum Packet: UInt8 {
     case offer = 1, accepted, live, muted, unavailable, audio, computerName, forget, forgotten
+    case phone, tablet, standby
+
+    // Advertise support in the last padding byte. Older senders strip control
+    // characters, and new senders never send a new packet to an older receiver.
+    static func computerInfo(_ name: String) -> Data {
+        var bytes = Data(name.utf8.prefix(94))
+        while String(data: bytes, encoding: .utf8) == nil { bytes.removeLast() }
+        return bytes + Data(count: 95 - bytes.count) + Data([1])
+    }
+
+    var needsMicrophone: Bool { self == .live || self == .muted }
+
     var length: Int {
         switch self {
         case .offer: return 32

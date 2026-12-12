@@ -24,6 +24,10 @@ activity="$phone/PlugIns/NearMicActivity.appex"
 test "$(plutil -extract CFBundleIdentifier raw "$phone/Info.plist")" = app.nearmic.phone
 test "$(plutil -extract CFBundleIdentifier raw "$activity/Info.plist")" = app.nearmic.phone.activity
 test "$(plutil -extract NSSupportsLiveActivities raw "$phone/Info.plist")" = true
+for plist in "$phone/Info.plist" "$activity/Info.plist"; do
+    test "$(plutil -extract UIDeviceFamily.0 raw "$plist")" = 1
+    test "$(plutil -extract UIDeviceFamily.1 raw "$plist")" = 2
+done
 for exec in "$phone/NearMic" "$activity/NearMicActivity"; do
     test -x "$exec"
     lipo "$exec" -verify_arch arm64

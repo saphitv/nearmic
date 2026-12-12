@@ -4,7 +4,7 @@ import UIKit
 extension MicSession.ContentState {
     init?(status: Status) {
         guard status.connected else { return nil }
-        let connected = status.macs.filter { $0.status != nil }.count
+        let connected = status.macs.filter { $0.status?.needsMicrophone == true }.count
         let live = status.macs.filter { $0.status == .live }.count
         guard connected > 0 else { return nil }
         guard status.available else {

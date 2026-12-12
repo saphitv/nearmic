@@ -13,7 +13,7 @@ import tempfile
 
 BASE = "app.nearmic.phone"
 BUILD = Path.cwd() / "build" / "Setup"
-CONNECT = ("Connect your unlocked iPhone by cable and tap Trust. Open Xcode → Window → "
+CONNECT = ("Connect your unlocked iPhone or iPad by cable and tap Trust. Open Xcode → Window → "
            "Devices and Simulators, wait for pairing to finish, then run setup again.")
 
 
@@ -71,7 +71,7 @@ def connected_phones(devices):
     for device in devices:
         hw = device["hardwareProperties"]
         conn = device["connectionProperties"]
-        if (hw["deviceType"] == "iPhone" and hw["reality"] == "physical"
+        if (hw.get("deviceType") in ("iPhone", "iPad") and hw.get("reality") == "physical"
                 and conn.get("pairingState") == "paired"
                 and (conn.get("transportType") == "wired" or conn.get("tunnelState") == "connected")):
             phones.append(device)
@@ -90,7 +90,7 @@ def phone_id(device, team):
 
 
 def build(scheme, destination, *options):
-    print("Building " + ("the iPhone app and Live Activity…" if scheme == "NearMicPhone" else "the Mac app…"))
+    print("Building " + ("the iPhone and iPad app and Live Activity…" if scheme == "NearMicPhone" else "the Mac app…"))
     BUILD.mkdir(parents=True, exist_ok=True)
     logfile = BUILD / (scheme + ".log")
     with logfile.open("w") as log:
@@ -132,7 +132,7 @@ def renewal_note(app):
         dates = [signing_dates(bundle) for bundle in bundles]
         profile = min(pair[0] for pair in dates).astimezone()
         cert = min(pair[1] for pair in dates).astimezone()
-        return (f"iPhone profile expires {profile:%Y-%m-%d %H:%M %Z}. "
+        return (f"Mobile profile expires {profile:%Y-%m-%d %H:%M %Z}. "
                 f"Signing certificate expires {cert:%Y-%m-%d %H:%M %Z}.\n"
                 "Run this setup again before the earlier date using the same Apple team.")
     except (OSError, ValueError, KeyError, TypeError, AttributeError, subprocess.CalledProcessError):
@@ -146,16 +146,16 @@ def main():
     parser.add_argument("--check", action="store_true", help="check prerequisites without building or installing")
     options = parser.parse_args()
     team = signing_team()
-    print("Looking for a paired iPhone…")
+    print("Looking for a paired iPhone or iPad…")
     phones = connected_phones(device_info("list", "devices")["devices"])
     if not phones:
         sys.exit(CONNECT)
-    phone = choose(phones, "iPhone", lambda d: d["deviceProperties"]["name"])
+    phone = choose(phones, "iPhone or iPad", lambda d: d["deviceProperties"]["name"])
     props = phone["deviceProperties"]
     if int(props["osVersionNumber"].split(".")[0]) < 17:
         sys.exit("NearMic needs iOS 17 or later.")
     if props.get("developerModeStatus") == "disabled":
-        sys.exit("On your iPhone, enable Settings → Privacy & Security → Developer Mode. "
+        sys.exit("On your iPhone or iPad, enable Settings → Privacy & Security → Developer Mode. "
                  "Restart and confirm, then run setup again.")
     device = phone["identifier"]
     bundle = phone_id(device, team)
@@ -166,23 +166,23 @@ def main():
         info = plistlib.loads((desktop / "Contents/Info.plist").read_bytes())
         if info.get("CFBundleIdentifier") != "app.nearmic.desktop":
             sys.exit(f"Another app is already at {desktop}. Move it aside first.")
-    print("iPhone:", props["name"], "• Xcode team:", team)
+    print("Device:", props["name"], "• Xcode team:", team)
     print("Mac:", "Keep existing NearMic" if desktop.exists() else "Install in ~/Applications")
     if options.check:
         print("Ready. No changes made.")
         return
-    print("Xcode will sign NearMic using this team and register the phone if needed.")
+    print("Xcode will sign NearMic using this team and register the device if needed.")
     if input("Press Return to install, or type q to cancel: ").strip():
         sys.exit("Setup cancelled.")
     app = build("NearMicPhone", "platform=iOS,id=" + phone["hardwareProperties"]["udid"],
                 "-allowProvisioningUpdates", "-allowProvisioningDeviceRegistration",
                 "DEVELOPMENT_TEAM=" + team, "NEARMIC_PHONE_ID=" + bundle)
     mac = None if desktop.exists() else build("NearMicMac", "platform=macOS,arch=" + os.uname().machine)
-    print("Installing NearMic. Keep your iPhone unlocked…")
+    print("Installing NearMic. Keep your device unlocked…")
     result = subprocess.run(["xcrun", "devicectl", "device", "install", "app",
                              "--device", device, app, "--timeout", "90"], stdout=subprocess.DEVNULL)
     if result.returncode:
-        sys.exit("Couldn't install on iPhone. " + CONNECT)
+        sys.exit("Couldn't install on the device. " + CONNECT)
     if mac:
         desktop.parent.mkdir(parents=True, exist_ok=True)
         with tempfile.TemporaryDirectory(dir=desktop.parent) as folder:
@@ -191,7 +191,7 @@ def main():
             staging.rename(desktop)
     subprocess.run(["open", desktop], check=True)
     print("Installed! If NearMic asks, choose Install input and restart your Mac once.")
-    print("Open NearMic on your iPhone. Scan the Mac's QR code the first time.")
+    print("Open NearMic on your iPhone or iPad. Scan the Mac's QR code the first time.")
     print(renewal_note(app))
 
 

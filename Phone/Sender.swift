@@ -11,6 +11,11 @@ final class Sender {
     }
 
     private let pairings = Pairings(phone: true)
+    private let kind: Packet
+
+    init(isPad: Bool = false) {
+        kind = isPad ? .tablet : .phone
+    }
     private var destinations: [LinkKey: Destination] = [:]
     private var handshake: Channel?
     var update: (Status) -> Void = { _ in }
@@ -59,10 +64,12 @@ final class Sender {
         next.macs = list
         next.paired = !list.isEmpty
         next.connected = !peers.isEmpty
-        next.peer = peers.contains(.live) ? .live : peers.contains(.muted) ? .muted : .unavailable
+        next.peer = peers.contains(.live) ? .live : peers.contains(.muted) ? .muted :
+            peers.contains(.standby) ? .standby : .unavailable
         state = next
-        if peers.isEmpty {
-            stopAudio()
+        if !next.peer.needsMicrophone {
+            if microphone != nil { stopAudio() }
+            if next.standby { state.problem = nil }
         } else if microphone == nil {
             prepareAudio()
         } else if microphone?.enabled != state.live {
@@ -134,12 +141,13 @@ final class Sender {
             guard let self, let destination else { return }
             switch packet {
             case .computerName:
+                if data.last == 1 && data.dropLast().contains(0) { next?.send(self.kind) }
                 let name = String(decoding: data.prefix(while: { $0 != 0 }), as: UTF8.self)
                     .components(separatedBy: .controlCharacters).joined().trimmingCharacters(in: .whitespaces)
                 guard !name.isEmpty else { return }
                 do { try self.pairings.name(destination.key, name); self.refresh() }
                 catch { self.state.problem = "Couldn’t save this Mac’s name." }
-            case .live, .muted, .unavailable:
+            case .live, .muted, .unavailable, .standby:
                 if destination.peer != packet {
                     destination.peer = packet
                     self.refresh()
@@ -154,7 +162,7 @@ final class Sender {
         for d in destinations.values where d.channel?.status != nil { d.channel?.status = state.local }
     }
     private func prepareAudio() {
-        guard state.connected, !interrupted, microphone == nil else { return }
+        guard state.connected, state.peer.needsMicrophone, !interrupted, microphone == nil else { return }
         switch Microphone.permission {
         case .granted:
             let mic = Microphone()
@@ -189,6 +197,7 @@ final class Sender {
     }
 
     private func restartAudio() {
+        guard state.peer.needsMicrophone else { return }
         stopAudio()
         if interrupted { state.problem = "Microphone interrupted" }
         else { prepareAudio() }

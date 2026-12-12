@@ -8,6 +8,22 @@ struct Scanner: UIViewRepresentable {
     final class Preview: UIView {
         override class var layerClass: AnyClass { AVCaptureVideoPreviewLayer.self }
         var video: AVCaptureVideoPreviewLayer { layer as! AVCaptureVideoPreviewLayer }
+        private var rotation: AVCaptureDevice.RotationCoordinator?
+        private var observation: NSKeyValueObservation?
+
+        func trackRotation(of camera: AVCaptureDevice) {
+            let coordinator = AVCaptureDevice.RotationCoordinator(device: camera, previewLayer: video)
+            rotation = coordinator
+            observation = coordinator.observe(\.videoRotationAngleForHorizonLevelPreview,
+                                              options: [.initial, .new]) { [weak self] coordinator, _ in
+                let angle = coordinator.videoRotationAngleForHorizonLevelPreview
+                DispatchQueue.main.async {
+                    guard let connection = self?.video.connection,
+                          connection.isVideoRotationAngleSupported(angle) else { return }
+                    connection.videoRotationAngle = angle
+                }
+            }
+        }
     }
 
     final class Coordinator: NSObject, AVCaptureMetadataOutputObjectsDelegate {
@@ -18,7 +34,7 @@ struct Scanner: UIViewRepresentable {
 
         init(_ owner: Scanner) { self.owner = owner }
 
-        func start() {
+        func start(preview: Preview) {
             AVCaptureDevice.requestAccess(for: .video) { [weak self] allowed in
                 self?.queue.async { [weak self] in
                     guard let self, self.active else { return }
@@ -32,6 +48,7 @@ struct Scanner: UIViewRepresentable {
                     metadata.setMetadataObjectsDelegate(self, queue: .main)
                     metadata.metadataObjectTypes = [.qr]
                     self.session.startRunning()
+                    DispatchQueue.main.async { preview.trackRotation(of: camera) }
                 }
             }
         }
@@ -52,7 +69,7 @@ struct Scanner: UIViewRepresentable {
         let view = Preview()
         view.video.videoGravity = .resizeAspectFill
         view.video.session = context.coordinator.session
-        context.coordinator.start()
+        context.coordinator.start(preview: view)
         return view
     }
     func updateUIView(_ view: Preview, context: Context) {}

@@ -13,6 +13,7 @@ struct PairingBook: Codable {
     struct Record: Codable {
         var bytes: Data
         var name: String
+        var isPad: Bool?
         var key: LinkKey { LinkKey(bytes)! }
     }
     var active: [Record] = []
@@ -66,9 +67,28 @@ final class Pairings {
 
     func add(_ key: LinkKey) throws {
         var next = book
-        next.active.append(.init(bytes: key.bytes, name: "Mac"))
+        next.active.append(.init(bytes: key.bytes, name: side == "p" ? "Mac" : deviceName("iPhone")))
         try commit(next)
         sync()
+    }
+
+    private func deviceName(_ base: String) -> String {
+        let names = Set(records.map { $0.name == "Mac" ? "iPhone" : $0.name })
+        var candidate = base
+        var i = 1
+        while names.contains(candidate) {
+            i += 1
+            candidate = "\(base) \(i)"
+        }
+        return candidate
+    }
+
+    func identifyTablet(_ key: LinkKey) throws {
+        guard let i = records.firstIndex(where: { $0.key == key }), records[i].isPad != true else { return }
+        var next = book
+        next.active[i].isPad = true
+        next.active[i].name = deviceName("iPad")
+        try commit(next)
     }
 
     func name(_ key: LinkKey, _ value: String) throws {

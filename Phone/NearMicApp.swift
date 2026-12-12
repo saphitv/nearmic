@@ -5,7 +5,7 @@ final class Mobile: ObservableObject {
     @Published var state = Status()
     @Published var loaded = false
     @Published var history = Array(repeating: 0.0, count: 25)
-    let sender = Sender()
+    let sender = Sender(isPad: UIDevice.current.userInterfaceIdiom == .pad)
     init() {
         sender.update = { [weak self] status in
             DispatchQueue.main.async {
@@ -70,6 +70,7 @@ struct PhoneView: View {
             } else if state.paired && !adding {
                 LiveControls(state: state, history: model.history, theme: theme,
                              toggle: model.toggle, manage: { managing = true })
+                    .frame(maxHeight: 780)
                     .overlay(alignment: .top) {
                         if let problem = state.problem {
                             VStack(spacing: 8) {
@@ -94,6 +95,7 @@ struct PhoneView: View {
                     scanner
                     Spacer()
                 }.padding(.horizontal, 26)
+                .frame(maxWidth: 540)
             }
         }
         .tint(theme.face).foregroundStyle(theme.ink)
@@ -135,7 +137,7 @@ struct PhoneView: View {
                     VStack(spacing: 16) {
                         Image(systemName: "qrcode.viewfinder").font(.system(size: 58)).foregroundStyle(theme.face)
                         #if targetEnvironment(simulator)
-                        Text("Use a physical iPhone").font(.headline).foregroundStyle(theme.ink)
+                        Text("Use an iPhone or iPad").font(.headline).foregroundStyle(theme.ink)
                         Text("The simulator has no camera.")
                             .font(.subheadline).foregroundStyle(theme.ink.opacity(0.75))
                         #else
@@ -208,9 +210,11 @@ struct PhoneView: View {
                     Toggle(isOn: $showSession) {
                         Label("Live Activity", systemImage: "rectangle.inset.filled")
                     }.frame(minHeight: 44)
-                    Toggle(isOn: $haptics) {
-                        Label("Haptic Feedback", systemImage: "iphone.radiowaves.left.and.right")
-                    }.frame(minHeight: 44)
+                    if UIDevice.current.userInterfaceIdiom == .phone {
+                        Toggle(isOn: $haptics) {
+                            Label("Haptic Feedback", systemImage: "iphone.radiowaves.left.and.right")
+                        }.frame(minHeight: 44)
+                    }
                     Toggle(isOn: $sounds) {
                         Label("Mute & Unmute Sounds", systemImage: "speaker.wave.2")
                     }.frame(minHeight: 44)
@@ -248,7 +252,8 @@ struct PhoneView: View {
 private extension PairedMac {
     var summary: String {
         switch status {
-        case .live: return "Connected"
+        case .live: return "Selected"
+        case .standby: return "Standby"
         case .muted: return "Muted"
         case .unavailable: return "Input unavailable"
         default: return "Offline"

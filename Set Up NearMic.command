@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 cd "$(dirname "$0")"
-echo "NearMic  •  iPhone and Mac setup"
+echo "NearMic  •  iPhone, iPad and Mac setup"
 if ! xcrun --find devicectl >/dev/null 2>&1 && [[ -d /Applications/Xcode.app ]]; then
     export DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer
 fi

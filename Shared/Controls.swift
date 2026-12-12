@@ -133,6 +133,8 @@ struct LiveControls: View {
         let connected = state.macs.filter { $0.status != nil }.count
         let ready = state.macs.filter { $0.status == .live }.count
         if connected == 0 { return state.macs.count > 1 ? "Finding Macs…" : "Finding Mac…" }
+        if state.standby { return "Select on Mac" }
+        if state.peer == .unavailable { return "Input unavailable" }
         if !state.available { return "Microphone unavailable" }
         if ready == 0 { return state.peer == .muted ? "Muted on Mac" : "Input unavailable" }
         if !state.muted && ready < connected { return "\(ready) of \(connected) Macs live" }
@@ -143,14 +145,17 @@ struct LiveControls: View {
     private let settingsLabel = "Manage Macs and color"
     #else
     private var destination: String {
-        if !state.connected { return "Finding iPhone…" }
-        if state.peer == .muted { return "iPhone muted" }
-        if state.peer == .unavailable { return "Waiting for iPhone" }
-        return "iPhone"
+        guard let device = state.activeDevice else {
+            if state.devices.contains(where: { $0.connected }) { return "Choose microphone" }
+            return state.devices.count == 1 ? "Finding " + state.devices[0].name + "…" : "Finding devices…"
+        }
+        if state.peer == .muted { return device.name + " muted" }
+        if state.peer == .unavailable { return "Waiting for " + device.name }
+        return device.name
     }
     private let symbol = "lock.fill"
     private let maxDiameter: CGFloat = 236
-    private let settingsLabel = "Manage iPhone and color"
+    private let settingsLabel = "Manage microphones and color"
     #endif
 
     private func dial(_ diameter: CGFloat) -> some View {
@@ -160,10 +165,10 @@ struct LiveControls: View {
             SignalRing(history: history, live: live, color: live ? theme.face : theme.ink)
             Button(action: toggle) {
                 VStack(spacing: size * 0.062) {
-                    Image(systemName: state.muted ? "mic.slash" : "mic")
+                    Image(systemName: state.standby ? "pause" : state.muted ? "mic.slash" : "mic")
                         .font(.system(size: size * 0.325, weight: .medium))
                         .contentTransition(.symbolEffect(.replace))
-                    Text(state.muted ? "Unmute" : "Mute")
+                    Text(state.standby ? "Standby" : state.muted ? "Unmute" : "Mute")
                         .font(.system(size: max(14, size * 0.105), weight: .semibold, design: .rounded))
                 }
                 .foregroundStyle(live ? theme.label : theme.ink)
@@ -181,7 +186,8 @@ struct LiveControls: View {
                 .contentShape(Circle())
             }
             .buttonStyle(.plain)
-            .accessibilityLabel(state.muted ? "Unmute microphone" : "Mute microphone")
+            .disabled(state.standby)
+            .accessibilityLabel(state.standby ? "Standby" : state.muted ? "Unmute microphone" : "Mute microphone")
             .accessibilityValue(state.muted ? "Muted" : live ? "Live" : destination)
         }
         .frame(width: diameter, height: diameter)
