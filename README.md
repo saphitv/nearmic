@@ -3,10 +3,12 @@
 Use your iPhone as a wireless microphone for one or more Macs. Scan a QR code once per Mac, then open NearMic on your iPhone to reconnect automatically. NearMic encrypts the audio and sends it directly to your Macs over Wi-Fi. No NearMic account required.
 
 <p align="center">
-  <img src="docs/images/iphone.jpg" width="21%" alt="NearMic on iPhone with two Macs connected">
-  <img src="docs/images/mac.jpg" width="43.43%" alt="NearMic on Mac with a microphone level ring and Mute button">
-  <img src="docs/images/lock-screen.png" width="21%" alt="iPhone Lock Screen showing the NearMic Live Activity and Mute button">
+  <a href="https://saphitv.github.io/nearmic/"><img src="docs/images/demo.jpg" width="46.4%" alt="Watch the NearMic demo in 1080p"></a>
+  <img src="docs/images/iphone.jpg" width="12%" alt="NearMic on iPhone with two Macs connected">
+  <img src="docs/images/mac.jpg" width="24.8%" alt="NearMic on Mac with a microphone level ring and Mute button">
+  <img src="docs/images/lock-screen.png" width="12%" alt="iPhone Lock Screen showing the NearMic Live Activity and Mute button">
 </p>
+<p align="center"><a href="https://saphitv.github.io/nearmic/"><strong>▶ Watch the demo</strong> · 22 seconds · 1080p</a></p>
 
 ## Install
 
