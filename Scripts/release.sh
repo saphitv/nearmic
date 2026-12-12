@@ -6,7 +6,10 @@ work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
 out="$PWD/build/downloads"
 mkdir -p "$out"
-args=(-project NearMic.xcodeproj -configuration Release -derivedDataPath "$work/Derived")
+# Normal Xcode builds keep a debug map with the builder's absolute paths.
+args=(-project NearMic.xcodeproj -configuration Release -derivedDataPath "$work/Derived"
+      DEBUG_INFORMATION_FORMAT= GCC_GENERATE_DEBUGGING_SYMBOLS=NO
+      DEPLOYMENT_POSTPROCESSING=YES STRIP_INSTALLED_PRODUCT=YES STRIP_STYLE=non-global)
 products="$work/Derived/Build/Products"
 
 echo "Building for Apple silicon and Intel Macs…"
@@ -53,6 +56,11 @@ test -x "$phone/NearMic"
 test -x "$phone/PlugIns/NearMicActivity.appex/NearMicActivity"
 if find "$work/Payload" \( -name '*.mobileprovision' -o -name '_CodeSignature' \) -print | grep .; then
     echo "Refusing to package personal signing files." >&2
+    exit 1
+fi
+if LC_ALL=C grep -aFl -e "$HOME/" -e "$PWD/" "$mac/Contents/MacOS/NearMic" \
+    "$driver/Contents/MacOS/NearMic" "$phone/NearMic" "$phone/PlugIns/NearMicActivity.appex/NearMicActivity"; then
+    echo "Refusing to publish binaries containing local build paths." >&2
     exit 1
 fi
 (cd "$work" && COPYFILE_DISABLE=1 /usr/bin/zip -q -r -X NearMic-iPhone.ipa Payload)
